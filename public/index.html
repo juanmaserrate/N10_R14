@@ -45,6 +45,45 @@
         .btn-history:hover { background:rgba(139,92,246,0.22); }
         .btn-scorecard { background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.3); color:var(--accent-cyan); }
         .btn-scorecard:hover { background:rgba(6,182,212,0.22); }
+        .btn-pending { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); color:var(--accent-emerald); }
+        .btn-pending:hover { background:rgba(16,185,129,0.22); }
+
+        /* Pantalla de bienvenida */
+        .welcome-screen { position:fixed; top:0; left:0; width:100%; height:100%; z-index:2000; display:flex; align-items:center; justify-content:center; padding:32px 16px; overflow-y:auto; transition:opacity 0.35s ease;
+            background:radial-gradient(ellipse at 20% 30%,rgba(59,130,246,0.16) 0%,transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(6,182,212,0.12) 0%,transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(139,92,246,0.10) 0%,transparent 50%),var(--bg-primary); }
+        .welcome-screen.hidden { opacity:0; pointer-events:none; }
+        .welcome-inner { max-width:720px; width:100%; text-align:center; animation:slideUp 0.5s ease; }
+        .welcome-logo { width:84px; height:84px; margin:0 auto 22px; border-radius:22px; background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan)); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; color:white; box-shadow:0 10px 40px rgba(59,130,246,0.35); }
+        .welcome-kicker { font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px; }
+        .welcome-title { font-size:clamp(48px,9vw,88px); font-weight:900; line-height:1.05; letter-spacing:-2px; background:linear-gradient(135deg,var(--text-primary) 20%,var(--accent-cyan)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        .welcome-subtitle { font-size:clamp(22px,3.6vw,32px); font-weight:600; color:var(--text-secondary); margin-top:6px; }
+        .welcome-notice { display:flex; align-items:center; gap:18px; text-align:left; margin:40px auto 36px; padding:22px 26px; max-width:600px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.35); border-radius:var(--radius); }
+        .welcome-notice-icon { flex-shrink:0; width:56px; height:56px; border-radius:16px; background:rgba(245,158,11,0.15); color:var(--accent-amber); display:flex; align-items:center; justify-content:center; }
+        .welcome-notice-text { font-size:clamp(16px,2.2vw,20px); line-height:1.45; font-weight:500; color:var(--text-primary); }
+        .welcome-notice-text strong { color:var(--accent-amber); font-weight:800; }
+        .welcome-start { padding:18px 44px; border:none; border-radius:14px; background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan)); color:white; font-family:inherit; font-size:18px; font-weight:700; cursor:pointer; box-shadow:0 8px 32px rgba(59,130,246,0.4); transition:all 0.25s; }
+        .welcome-start:hover { transform:translateY(-2px); box-shadow:0 12px 44px rgba(59,130,246,0.5); }
+        .welcome-skip { display:block; margin:18px auto 0; background:none; border:none; color:var(--text-muted); font-family:inherit; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+        .welcome-skip:hover { color:var(--text-secondary); }
+        .welcome-date { margin-top:28px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-muted); }
+
+        /* Documento de temas pendientes (imprimible / Word) */
+        .pd-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:1500; background:rgba(3,6,14,0.82); backdrop-filter:blur(6px); overflow-y:auto; padding:0 16px 40px; }
+        .pd-overlay.show { display:block; animation:fadeIn 0.25s ease; }
+        .pd-toolbar { position:sticky; top:0; z-index:2; max-width:820px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 0 14px; background:linear-gradient(rgba(3,6,14,0.96) 75%,transparent); }
+        .pd-toolbar-title { flex:1; min-width:160px; font-size:15px; font-weight:800; color:var(--text-primary); }
+        .pd-btn { padding:9px 16px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.06); color:var(--text-primary); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+        .pd-btn:hover { background:rgba(255,255,255,0.12); }
+        .pd-btn-primary { background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan)); border-color:transparent; color:white; }
+        .pd-btn-primary:hover { background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan)); filter:brightness(1.1); }
+        .pd-btn-word { background:rgba(59,130,246,0.14); border-color:rgba(59,130,246,0.4); color:#93c5fd; }
+        .pd-btn-word:hover { background:rgba(59,130,246,0.24); }
+        .pd-paper { max-width:820px; margin:0 auto; padding:44px 52px; background:#fff; color:#0f172a; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,0.5); font-family:'Inter',Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        .pd-paper tr { page-break-inside:avoid; }
+        @media (max-width:600px) {
+            .pd-paper { padding:24px 14px; overflow-x:auto; }
+            .pd-paper th, .pd-paper td { padding:5px 6px !important; white-space:normal !important; }
+        }
 
         /* Scorecard inside meeting modal */
         .sc-modal-bar { display:flex; align-items:center; gap:10px; padding:8px 4px 14px; border-bottom:1px solid var(--border-subtle); margin-bottom:10px; position:sticky; top:0; background:var(--bg-secondary); z-index:5; }
@@ -285,6 +324,36 @@
         .ids-action-add { width:100%; padding:6px 10px; background:rgba(16,185,129,0.08); border:1px dashed rgba(16,185,129,0.4); color:#10b981; border-radius:6px; cursor:pointer; font-size:11px; font-weight:700; margin-top:6px; transition:all 0.2s; }
         .ids-action-add:hover { background:rgba(16,185,129,0.15); }
 
+        /* Traer topicos pendientes al IDS */
+        .ids-bring-btn { width:100%; padding:9px 12px; margin-bottom:12px; background:rgba(139,92,246,0.08); border:1px dashed rgba(139,92,246,0.45); color:var(--accent-violet); border-radius:8px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+        .ids-bring-btn:hover:not(:disabled) { background:rgba(139,92,246,0.18); }
+        .ids-bring-btn:disabled { opacity:0.4; cursor:not-allowed; }
+        .pick-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:1600; background:rgba(0,0,0,0.75); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:20px; }
+        .pick-overlay.show { display:flex; animation:fadeIn 0.25s ease; }
+        .pick-modal { display:flex; flex-direction:column; width:min(680px,100%); max-height:86vh; background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:20px; box-shadow:0 25px 80px rgba(0,0,0,0.5); animation:slideUp 0.3s ease; }
+        .pick-head { display:flex; align-items:flex-start; gap:12px; padding:22px 24px 16px; border-bottom:1px solid var(--border-subtle); }
+        .pick-title { font-size:18px; font-weight:800; color:var(--text-primary); }
+        .pick-sub { font-size:12px; color:var(--text-secondary); margin-top:4px; }
+        .pick-close { margin-left:auto; flex-shrink:0; width:30px; height:30px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--border-subtle); color:var(--text-secondary); font-size:16px; cursor:pointer; }
+        .pick-close:hover { background:rgba(255,255,255,0.12); }
+        .pick-list { flex:1; overflow-y:auto; padding:14px 24px; }
+        .pick-group { font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin:14px 0 8px; }
+        .pick-group:first-child { margin-top:0; }
+        .pick-row { display:flex; align-items:flex-start; gap:12px; padding:11px 12px; margin-bottom:6px; background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:10px; cursor:pointer; transition:all 0.15s; }
+        .pick-row:hover { background:rgba(255,255,255,0.05); }
+        .pick-row.selected { background:rgba(139,92,246,0.12); border-color:rgba(139,92,246,0.5); }
+        .pick-row input[type="checkbox"] { width:17px; height:17px; margin-top:1px; accent-color:#8b5cf6; cursor:pointer; flex-shrink:0; }
+        .pick-row-main { flex:1; min-width:0; }
+        .pick-row-text { font-size:13px; line-height:1.35; color:var(--text-primary); }
+        .pick-row-meta { font-size:11px; color:var(--text-muted); margin-top:3px; }
+        .pick-row-meta .pick-old { color:var(--accent-amber); font-weight:700; }
+        .pick-del { flex-shrink:0; width:24px; height:24px; border-radius:6px; background:rgba(244,63,94,0.10); border:1px solid rgba(244,63,94,0.3); color:#f43f5e; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+        .pick-del:hover { background:rgba(244,63,94,0.22); }
+        .pick-empty { padding:24px; text-align:center; font-size:13px; font-style:italic; color:var(--text-muted); }
+        .pick-foot { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 24px; border-top:1px solid var(--border-subtle); }
+        .pick-all { display:flex; align-items:center; gap:8px; margin-right:auto; font-size:12px; color:var(--text-secondary); cursor:pointer; }
+        .pick-all input { width:16px; height:16px; accent-color:#8b5cf6; cursor:pointer; }
+
         /* Done todos collapsible in sidebar */
         .todo-done-section { margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-subtle); }
         .todo-done-toggle { background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.25); color:var(--accent-emerald); width:100%; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
@@ -414,9 +483,41 @@
         ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.1); border-radius:3px; }
         ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,0.2); }
         @media (max-width:900px) { .main { grid-template-columns:1fr; height:auto; } .sidebar-left { border:none; border-bottom:1px solid var(--border-subtle); } }
+
+        /* Impresion: con el documento de pendientes abierto se imprime solo el documento */
+        @page { margin:14mm; }
+        @media print {
+            body.pd-open { background:#fff !important; }
+            body.pd-open::before { display:none !important; }
+            body.pd-open > *:not(#pendingDocOverlay) { display:none !important; }
+            body.pd-open #pendingDocOverlay { position:static !important; display:block !important; height:auto !important; padding:0 !important; overflow:visible !important; background:none !important; backdrop-filter:none !important; animation:none !important; }
+            body.pd-open .pd-toolbar { display:none !important; }
+            body.pd-open .pd-paper { max-width:none !important; margin:0 !important; padding:0 !important; border-radius:0 !important; box-shadow:none !important; }
+        }
     </style>
 </head>
 <body>
+
+<!-- Pantalla de bienvenida: se muestra al tocar "Iniciar Reunion", antes de arrancar el cronometro -->
+<div class="welcome-screen hidden" id="welcomeScreen" style="display:none">
+    <div class="welcome-inner">
+        <div class="welcome-logo">N10</div>
+        <div class="welcome-kicker">EOS · Equipo de Liderazgo</div>
+        <div class="welcome-title">Bienvenidos</div>
+        <div class="welcome-subtitle">Reunión Nivel 10</div>
+        <div class="welcome-notice">
+            <div class="welcome-notice-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/><line x1="3" y1="3" x2="21" y2="21"/>
+                </svg>
+            </div>
+            <div class="welcome-notice-text">Recuerden, por favor, que durante <strong>90 minutos</strong> no podremos utilizar los teléfonos celulares.</div>
+        </div>
+        <button class="welcome-start" onclick="startFromWelcome()">Comenzar la reunión &#9654;</button>
+        <button class="welcome-skip" onclick="hideWelcome()">Cancelar</button>
+        <div class="welcome-date" id="welcomeDate"></div>
+    </div>
+</div>
 
 <header class="header">
     <div class="header-left">
@@ -430,9 +531,10 @@
         <div class="meeting-date" id="meetingDate"></div>
         <button class="btn-ctrl btn-scorecard visible" onclick="window.open('/scorecard.html','_blank')">Scorecard &#8599;</button>
         <button class="btn-ctrl btn-history visible" onclick="toggleHistory()">Historial</button>
+        <button class="btn-ctrl btn-pending visible" onclick="openPendingDoc()" title="Imprimir o descargar las novedades y temas IDS pendientes">🖨️ Pendientes</button>
         <button class="btn-ctrl btn-prev" id="btnPrev" onclick="prevStep()">&#9664; Anterior</button>
         <button class="btn-ctrl btn-reset" id="btnReset" onclick="confirmReset()">&#8635; Reiniciar</button>
-        <button class="btn-start-meeting" id="btnStartMeeting" onclick="startMeeting()">Iniciar Reunion</button>
+        <button class="btn-start-meeting" id="btnStartMeeting" onclick="showWelcome()">Iniciar Reunion</button>
     </div>
 </header>
 
@@ -596,6 +698,36 @@
     </div>
 </div>
 
+<!-- Selector: traer topicos pendientes al IDS -->
+<div class="pick-overlay" id="pendingPickerOverlay">
+    <div class="pick-modal">
+        <div class="pick-head">
+            <div>
+                <div class="pick-title">Traer tópicos pendientes</div>
+                <div class="pick-sub">Elegí los temas que se van a abordar en el IDS de hoy. Los que agregues salen de esta lista.</div>
+            </div>
+            <button class="pick-close" onclick="closePendingPicker()" title="Cerrar">&times;</button>
+        </div>
+        <div class="pick-list" id="pendingPickerList"></div>
+        <div class="pick-foot">
+            <label class="pick-all"><input type="checkbox" id="pendingPickAll" onchange="togglePendingPickAll(this.checked)">Seleccionar todos</label>
+            <button class="modal-btn modal-btn-secondary" onclick="closePendingPicker()">Cancelar</button>
+            <button class="modal-btn modal-btn-primary" id="pendingPickConfirm" onclick="confirmPendingPicker()" disabled>Agregar al IDS (0)</button>
+        </div>
+    </div>
+</div>
+
+<!-- Documento de temas pendientes (imprimir / PDF / Word) -->
+<div class="pd-overlay" id="pendingDocOverlay">
+    <div class="pd-toolbar">
+        <div class="pd-toolbar-title" id="pendingDocTitle">Temas pendientes</div>
+        <button class="pd-btn pd-btn-primary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+        <button class="pd-btn pd-btn-word" onclick="downloadPendingWord()">&#11015; Descargar Word</button>
+        <button class="pd-btn" onclick="closePendingDoc()">Cerrar</button>
+    </div>
+    <div class="pd-paper" id="pendingDocPaper"></div>
+</div>
+
 <script>
 const agenda = [
     { id:'segue', step:1, name:'Segue / Resumen Rapido', desc:'Cada participante comparte algo positivo (personal o profesional)', duration:5*60 },
@@ -612,7 +744,7 @@ const participantNames = {GV:'German Veiga',JP:'Juan Paz Biar',SR:'Santiago Rive
 const participantColors = {GV:'avatar-gv',JP:'avatar-jp',SR:'avatar-sr',IS:'avatar-is',GR:'avatar-gr'};
 let meetingStarted=false, currentStep=-1, stepTimeRemaining=0, totalTimeRemaining=90*60;
 let timerInterval=null, totalTimerInterval=null, isPaused=false;
-let todos=[], rocks=[], headlines=[];
+let todos=[], rocks=[], headlines=[], pendingTopics=[];
 let ratings={}, notesTimeout=null;
 let checkins={}, idsIssues=[], win='', improvement='', concerns={};
 let isMinimized=false;
@@ -634,6 +766,7 @@ async function loadData() {
         rocks = data.rocks || [];
         headlines = data.headlines || [];
         idsIssues = data.ids || [];
+        pendingTopics = data.pending || [];
         document.getElementById('notesArea').value = data.notes || '';
         renderTodos();
         renderRocks();
@@ -887,10 +1020,12 @@ function idsActionRowHtml(issueId, action, ai, ownerOptsHtml){
 }
 
 function idsQuickBarHtml(idSuffix){
+    const n=pendingPickerItems().length;
     return `<div class="ids-quick-bar">
         <input id="idsQuickInput-${idSuffix}" type="text" placeholder="Nuevo tema rápido... (Enter para agregar)" onkeypress="if(event.key==='Enter'){event.preventDefault();addIdsIssueQuick(this);}">
         <button onclick="addIdsIssueQuick(document.getElementById('idsQuickInput-${idSuffix}'))" title="Agregar tema">+</button>
-    </div>`;
+    </div>
+    <button class="ids-bring-btn" onclick="openPendingPicker()" ${n===0?'disabled':''} title="${n===0?'No hay tópicos pendientes':'Elegir entre las novedades y los temas que quedaron pendientes'}">&#8681; Traer tópicos pendientes (${n})</button>`;
 }
 
 function renderIdsIssues(){
@@ -1086,6 +1221,140 @@ function syncIdsViews(){
     if(meetingStarted && currentStep>=0 && agenda[currentStep] && agenda[currentStep].id==='ids') syncModal();
 }
 
+// === TRAER TOPICOS PENDIENTES AL IDS ===
+// Lista para elegir: novedades de esta reunion todavia sin pasar a IDS + las que quedaron de reuniones anteriores
+let pendingPickSelection=new Set();
+
+function pendingPickerItems(){
+    const hoy=headlines.filter(h=>hasText(h.text)).map(h=>({
+        key:'headline:'+h.id, kind:'headline', id:h.id, text:h.text, owner:h.owner, from:null
+    }));
+    const antes=pendingTopics.filter(p=>hasText(p.text)).map(p=>({
+        key:'pending:'+p.id, kind:'pending', id:p.id, text:p.text, owner:p.owner, from:p.from_meeting||p.created_at||null
+    }));
+    return [...hoy, ...antes];
+}
+
+function pendingPickRowHtml(it){
+    const sel=pendingPickSelection.has(it.key);
+    const quien=it.owner?(participantNames[it.owner]||it.owner):'Sin asignar';
+    let cuando='de esta reunión';
+    const d=it.from?new Date(it.from):null;
+    if(d && !isNaN(d.getTime())){
+        const weeks=Math.floor((Date.now()-d.getTime())/(7*24*3600*1000));
+        cuando=`reunión del ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`
+             + (weeks>=1?` <span class="pick-old">· ${weeks} sem.</span>`:'');
+    }
+    const del=it.kind==='pending'
+        ? `<button class="pick-del" onclick="event.stopPropagation();discardPendingTopic('${it.id}')" title="Descartar tópico">&times;</button>`
+        : '';
+    return `<div class="pick-row ${sel?'selected':''}" data-key="${it.key}" onclick="togglePendingPick('${it.key}')">
+        <input type="checkbox" ${sel?'checked':''} onclick="event.stopPropagation();togglePendingPick('${it.key}',this.checked)">
+        <div class="pick-row-main">
+            <div class="pick-row-text">${escHtml(it.text)}</div>
+            <div class="pick-row-meta">${escHtml(quien)} · ${cuando}</div>
+        </div>
+        ${del}
+    </div>`;
+}
+
+function renderPendingPicker(){
+    const c=document.getElementById('pendingPickerList');
+    if(!c) return;
+    const items=pendingPickerItems();
+    if(items.length===0){
+        c.innerHTML='<div class="pick-empty">No hay tópicos pendientes.</div>';
+        updatePendingPickFooter();
+        return;
+    }
+    const hoy=items.filter(i=>i.kind==='headline');
+    const antes=items.filter(i=>i.kind==='pending');
+    let html='';
+    if(hoy.length) html+=`<div class="pick-group">Novedades de esta reunión (${hoy.length})</div>`+hoy.map(pendingPickRowHtml).join('');
+    if(antes.length) html+=`<div class="pick-group">Quedaron de reuniones anteriores (${antes.length})</div>`+antes.map(pendingPickRowHtml).join('');
+    c.innerHTML=html;
+    updatePendingPickFooter();
+}
+
+function updatePendingPickFooter(){
+    const n=pendingPickSelection.size;
+    const btn=document.getElementById('pendingPickConfirm');
+    if(btn){ btn.disabled=n===0; btn.textContent=`Agregar al IDS (${n})`; }
+    const all=document.getElementById('pendingPickAll');
+    if(all){ const total=pendingPickerItems().length; all.checked=total>0 && n===total; }
+}
+
+function togglePendingPick(key, checked){
+    if(checked===undefined) checked=!pendingPickSelection.has(key);
+    if(checked) pendingPickSelection.add(key); else pendingPickSelection.delete(key);
+    const row=document.querySelector(`.pick-row[data-key="${key}"]`);
+    if(row){
+        row.classList.toggle('selected',checked);
+        const cb=row.querySelector('input[type="checkbox"]');
+        if(cb) cb.checked=checked;
+    }
+    updatePendingPickFooter();
+}
+
+function togglePendingPickAll(on){
+    pendingPickSelection = on ? new Set(pendingPickerItems().map(i=>i.key)) : new Set();
+    renderPendingPicker();
+}
+
+function openPendingPicker(){
+    pendingPickSelection=new Set();
+    renderPendingPicker();
+    document.getElementById('pendingPickerOverlay').classList.add('show');
+}
+
+function closePendingPicker(){
+    document.getElementById('pendingPickerOverlay').classList.remove('show');
+}
+
+async function discardPendingTopic(id){
+    const p=pendingTopics.find(x=>x.id===id);
+    if(!p) return;
+    if(!confirm(`Descartar este tópico?\n\n"${p.text}"\n\nSale de la lista de pendientes y no se puede recuperar.`)) return;
+    const snapshot=pendingTopics.slice();
+    pendingTopics=pendingTopics.filter(x=>x.id!==id);
+    pendingPickSelection.delete('pending:'+id);
+    renderPendingPicker();
+    try { await api('DELETE',`/api/pending/${id}`); }
+    catch(e){
+        pendingTopics=snapshot; // revert si falla
+        renderPendingPicker();
+        alert('No se pudo descartar. Probá de nuevo.');
+        return;
+    }
+    syncIdsViews();
+}
+
+async function confirmPendingPicker(){
+    const items=[...pendingPickSelection].map(k=>{
+        const i=k.indexOf(':');
+        return { kind:k.slice(0,i), id:k.slice(i+1) };
+    });
+    if(items.length===0) return;
+    const btn=document.getElementById('pendingPickConfirm');
+    if(btn){ btn.disabled=true; btn.textContent='Agregando...'; }
+    let created=[];
+    try {
+        const r=await api('POST','/api/pending/convert-to-ids',{items});
+        created=r.ids||[];
+    } catch(e){
+        alert('No se pudieron agregar los temas. Probá de nuevo.');
+        updatePendingPickFooter();
+        return;
+    }
+    created.forEach(x=>idsIssues.push(x));
+    const sel=new Set(items.map(i=>i.kind+':'+i.id));
+    headlines=headlines.filter(h=>!sel.has('headline:'+h.id));
+    pendingTopics=pendingTopics.filter(p=>!sel.has('pending:'+p.id));
+    pendingPickSelection=new Set();
+    closePendingPicker();
+    renderHeadlines(); updateCounters(); syncIdsViews();
+}
+
 function renderAgenda() {
     document.getElementById('agendaList').innerHTML = agenda.map((item,i) => `
         <div class="agenda-item ${item.isIDS?'ids-item':''}" id="agenda-${item.id}" onclick="jumpToStep(${i})">
@@ -1121,6 +1390,30 @@ function updateCounters() {
             cTD.innerHTML = `<span style="color:${done===todos.length?'var(--accent-emerald)':'var(--accent-amber)'}">${done}/${todos.length} completados</span>`;
         } else { cTD.textContent = ''; }
     }
+}
+
+// === PANTALLA DE BIENVENIDA ===
+// Se abre al tocar "Iniciar Reunion": muestra el recordatorio y recien al confirmar arranca el cronometro
+function showWelcome(){
+    const w=document.getElementById('welcomeScreen');
+    if(!w || meetingStarted) return;
+    const now=new Date();
+    const days=['Domingo','Lunes','Martes','Miercoles','Jueves','Viernes','Sabado'];
+    const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    document.getElementById('welcomeDate').textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    w.style.display='';
+    void w.offsetWidth; // reflow para que el fade-in se anime
+    w.classList.remove('hidden');
+}
+function hideWelcome(){
+    const w=document.getElementById('welcomeScreen');
+    if(!w) return;
+    w.classList.add('hidden');
+    setTimeout(()=>{ if(w.classList.contains('hidden')) w.style.display='none'; },350);
+}
+function startFromWelcome(){
+    hideWelcome();
+    startMeeting(); // arranca en Segue y abre el check-in del primer participante
 }
 
 // === MEETING CONTROL ===
@@ -1217,15 +1510,18 @@ async function endMeeting() {
         rocks = data.rocks || [];
         headlines = data.headlines || [];
         idsIssues = data.ids || [];
+        pendingTopics = data.pending || [];
         // Reset transient state
         initCheckins();
         win=''; improvement=''; concerns={};
         renderIdsIssues();
         renderTodos(); renderRocks(); renderHeadlines();
         updateCounters();
-        loadHistory();
+        await loadHistory(); // el documento de pendientes toma las novedades de la reunion recien guardada
         const avg = calculateAvgRating();
         alert(`Reunion guardada (Promedio: ${avg}/10). ${result.pendingCount} tarea(s) pendiente(s) transferida(s).`);
+        const pend = collectPendingData();
+        if(pend.ids.length + pend.topics.length > 0) openPendingDoc();
     } catch(e) {}
 }
 
@@ -1649,8 +1945,10 @@ function buildModalConclude(){
     // 1) To-Dos (review + nuevos para la proxima)
     // 2) Mensajes a comunicar (Win + Improvement)
     // 3) Calificar la reunion (ratings + promedio + concerns)
-    // Boton copiar recap al final
-    const copyBtn = `<div style="margin-top:18px;display:flex;justify-content:flex-end">
+    // Botones al final: documento de pendientes + copiar recap
+    const pend = collectPendingData();
+    const copyBtn = `<div style="margin-top:18px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+        <button class="ids-convert" style="padding:8px 14px;font-size:12px" onclick="openPendingDoc()" title="Imprimir o descargar las novedades y temas IDS que quedan pendientes">🖨️ Imprimir pendientes (${pend.ids.length + pend.topics.length})</button>
         <button class="ids-convert" style="padding:8px 14px;font-size:12px" onclick="copyRecap(event)">📋 Copiar recap</button>
     </div>`;
     return todosHtml + newTodosHtml + retroHtml + ratingsHtml + concernsHtml + copyBtn;
@@ -2088,6 +2386,125 @@ function renderHistory(history){
 
 async function deleteHistory(id){
     try { await api('DELETE',`/api/history/${id}`); loadHistory(); } catch(e){}
+}
+
+// === TEMAS PENDIENTES (documento para imprimir / PDF / Word) ===
+// Por reunion se tratan 3 temas; el resto de las novedades y los IDS abiertos quedan en este documento.
+let pendingDocData=null;
+
+function hasText(s){ return !!String(s==null?'':s).trim(); }
+function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function formatDMY(dt){
+    const d=new Date(dt);
+    return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+
+function collectPendingData(){
+    const ids=idsIssues.filter(x=>[x.topic,x.identify,x.discuss,x.solve].some(hasText)
+        || (Array.isArray(x.solve_actions) && x.solve_actions.some(a=>a && hasText(a.text))));
+    // Topicos pendientes: las novedades de esta reunion todavia sin pasar a IDS + las acumuladas
+    const topics=pendingPickerItems();
+    return { ids, topics, generatedAt:new Date() };
+}
+
+// Estilos inline para que el mismo HTML sirva en pantalla, al imprimir y dentro del .doc de Word
+function buildPendingDocHtml(d){
+    const g=d.generatedAt;
+    const dayNames=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const genStr=`${dayNames[g.getDay()]} ${formatDMY(g)} a las ${String(g.getHours()).padStart(2,'0')}:${String(g.getMinutes()).padStart(2,'0')}`;
+    const who=code=>hasText(code)?escHtml(participantNames[code]||code):'<span style="color:#94a3b8;">Sin asignar</span>';
+    const multiline=s=>escHtml(String(s).trim()).replace(/\n/g,'<br>');
+    const TABLE='width:100%;border-collapse:collapse;margin-top:4px;';
+    const TH='border:1px solid #cbd5e1;background:#f1f5f9;padding:7px 9px;font-size:9.5pt;font-weight:700;color:#334155;text-align:left;';
+    const TD='border:1px solid #cbd5e1;padding:7px 9px;font-size:10.5pt;color:#0f172a;vertical-align:top;';
+    const TD_NUM=TD+'width:26px;text-align:center;color:#64748b;';
+    const TD_CHK=TD+'width:30px;text-align:center;font-size:13pt;color:#64748b;';
+    const NOTE='font-size:9.5pt;color:#475569;margin-top:3px;line-height:1.4;';
+    const EMPTY='font-size:10.5pt;color:#64748b;font-style:italic;margin:4px 0 0;';
+    const h2=(color,text,count)=>`<h2 style="font-size:14pt;font-weight:800;color:#0f172a;margin:24px 0 8px;padding-left:10px;border-left:4px solid ${color};">${text} <span style="color:#64748b;font-weight:600;">(${count})</span></h2>`;
+
+    // 1) Temas IDS sin resolver (siguen en la app y pasan a la proxima reunion)
+    let idsHtml=h2('#8b5cf6','Temas IDS sin resolver',d.ids.length);
+    if(d.ids.length===0) idsHtml+=`<p style="${EMPTY}">No hay temas IDS abiertos.</p>`;
+    else {
+        idsHtml+=`<table style="${TABLE}"><thead><tr><th style="${TH}text-align:center;">#</th><th style="${TH}">Tema</th><th style="${TH}">Responsable</th><th style="${TH}">Abierto desde</th><th style="${TH}text-align:center;">✓</th></tr></thead><tbody>`;
+        d.ids.forEach((x,i)=>{
+            let notes='';
+            if(hasText(x.identify)) notes+=`<div style="${NOTE}"><b style="color:#dc2626;">I:</b> ${multiline(x.identify)}</div>`;
+            if(hasText(x.discuss))  notes+=`<div style="${NOTE}"><b style="color:#d97706;">D:</b> ${multiline(x.discuss)}</div>`;
+            if(hasText(x.solve))    notes+=`<div style="${NOTE}"><b style="color:#059669;">S:</b> ${multiline(x.solve)}</div>`;
+            (Array.isArray(x.solve_actions)?x.solve_actions:[]).filter(a=>a && hasText(a.text)).forEach(a=>{
+                notes+=`<div style="${NOTE}">• ${escHtml(String(a.text).trim())}${hasText(a.owner)?` <span style="color:#64748b;">[${escHtml(a.owner)}]</span>`:''}</div>`;
+            });
+            let since='—';
+            const created=x.created_at?new Date(x.created_at):null;
+            if(created && !isNaN(created.getTime())){
+                const weeks=Math.floor((Date.now()-created.getTime())/(7*24*3600*1000));
+                since=formatDMY(created)+(weeks>=1?`<div style="font-size:9pt;color:#b45309;margin-top:2px;">Pendiente ${weeks} sem.</div>`:'');
+            }
+            const topic=hasText(x.topic)?escHtml(x.topic.trim()):'<span style="color:#94a3b8;">(sin título)</span>';
+            idsHtml+=`<tr><td style="${TD_NUM}">${i+1}</td><td style="${TD}"><strong>${topic}</strong>${notes}</td><td style="${TD}">${who(x.owner)}</td><td style="${TD}white-space:nowrap;">${since}</td><td style="${TD_CHK}">☐</td></tr>`;
+        });
+        idsHtml+='</tbody></table>';
+    }
+
+    // 2) Topicos pendientes: novedades de esta reunion + acumuladas, que todavia no pasaron a IDS
+    let hlHtml=h2('#ec4899','Tópicos pendientes (sin pasar a IDS)',d.topics.length);
+    if(d.topics.length===0) hlHtml+=`<p style="${EMPTY}">No hay tópicos pendientes.</p>`;
+    else {
+        hlHtml+=`<table style="${TABLE}"><thead><tr><th style="${TH}text-align:center;">#</th><th style="${TH}">Tópico</th><th style="${TH}">Planteado por</th><th style="${TH}">Pendiente desde</th><th style="${TH}text-align:center;">✓</th></tr></thead><tbody>`;
+        d.topics.forEach((t,i)=>{
+            let desde='Esta reunión';
+            const dt=t.from?new Date(t.from):null;
+            if(dt && !isNaN(dt.getTime())){
+                const weeks=Math.floor((Date.now()-dt.getTime())/(7*24*3600*1000));
+                desde=formatDMY(dt)+(weeks>=1?`<div style="font-size:9pt;color:#b45309;margin-top:2px;">${weeks} sem.</div>`:'');
+            }
+            hlHtml+=`<tr><td style="${TD_NUM}">${i+1}</td><td style="${TD}">${multiline(t.text)}</td><td style="${TD}">${who(t.owner)}</td><td style="${TD}white-space:nowrap;">${desde}</td><td style="${TD_CHK}">☐</td></tr>`;
+        });
+        hlHtml+='</tbody></table>';
+    }
+
+    const nIds=d.ids.length, nHl=d.topics.length;
+    const summary=(nIds+nHl)===0
+        ? 'No hay temas pendientes.'
+        : `<b>${nIds}</b> tema${nIds!==1?'s':''} IDS sin resolver · <b>${nHl}</b> tópico${nHl!==1?'s':''} pendiente${nHl!==1?'s':''}`;
+    return `<div style="font-size:9pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#64748b;">Reunión Nivel 10 · EOS</div>
+        <h1 style="font-size:24pt;font-weight:900;color:#0f172a;margin:4px 0;">Novedades y temas pendientes</h1>
+        <p style="font-size:10pt;color:#475569;margin:0;">Generado el ${genStr}</p>
+        <p style="font-size:10.5pt;color:#0f172a;margin:12px 0 0;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;">${summary}</p>
+        ${idsHtml}${hlHtml}`;
+}
+
+function openPendingDoc(){
+    pendingDocData=collectPendingData();
+    const total=pendingDocData.ids.length+pendingDocData.topics.length;
+    document.getElementById('pendingDocTitle').textContent=`Temas pendientes (${total})`;
+    document.getElementById('pendingDocPaper').innerHTML=buildPendingDocHtml(pendingDocData);
+    document.getElementById('pendingDocOverlay').classList.add('show');
+    document.body.classList.add('pd-open'); // el CSS de impresion imprime solo el documento
+}
+
+function closePendingDoc(){
+    document.getElementById('pendingDocOverlay').classList.remove('show');
+    document.body.classList.remove('pd-open');
+}
+
+// Word abre HTML guardado como .doc (con <w:View>Print para que abra en vista de impresion)
+function downloadPendingWord(){
+    const d=pendingDocData||collectPendingData();
+    const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Novedades y temas pendientes</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>@page WordSection1 { size:21cm 29.7cm; margin:2cm; } div.WordSection1 { page:WordSection1; } body { font-family:Calibri,Arial,sans-serif; }</style>
+</head><body><div class="WordSection1">${buildPendingDocHtml(d)}</div></body></html>`;
+    const blob=new Blob(['\ufeff',html],{type:'application/msword'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`Pendientes N10 ${formatDMY(d.generatedAt).replace(/\//g,'-')}.doc`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 
 // === SCORECARD ===

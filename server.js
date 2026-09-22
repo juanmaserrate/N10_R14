@@ -88,6 +88,22 @@ async function initDB() {
         )
     `);
     await pool.query(`ALTER TABLE ids_items ADD COLUMN IF NOT EXISTS solve_actions JSONB DEFAULT '[]'`);
+    // Topicos pendientes: novedades que no se trataron y esperan para un proximo IDS
+    let pendingIsNew = false;
+    try {
+        const reg = await pool.query(`SELECT to_regclass('public.pending_topics') AS t`);
+        pendingIsNew = !reg.rows[0].t;
+    } catch (e) { /* motor sin to_regclass: se omite la recuperacion inicial */ }
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS pending_topics (
+            id TEXT PRIMARY KEY,
+            text TEXT NOT NULL,
+            owner TEXT DEFAULT '',
+            from_meeting TIMESTAMPTZ,
+            created_at TIMESTAMPTZ DEFAULT NOW()
+        )
+    `);
+    if (pendingIsNew) await backfillPendingFromHistory();
     // Scorecard tables — weekly KPIs by department, columns = Mondays
     await pool.query(`
         CREATE TABLE IF NOT EXISTS scorecard_weeks (
@@ -114,6 +130,30 @@ async function initDB() {
     console.log('Database tables ready');
 }
 
+// Al crear pending_topics por primera vez: recuperar las novedades de la ultima reunion guardada,
+// que hasta ahora se borraban al finalizar y quedaban solo dentro del historial.
+async function backfillPendingFromHistory() {
+    try {
+        const last = await pool.query('SELECT date, headlines_data FROM history ORDER BY date DESC LIMIT 1');
+        if (last.rows.length === 0) return;
+        const items = Array.isArray(last.rows[0].headlines_data) ? last.rows[0].headlines_data : [];
+        let n = 0;
+        for (let i = 0; i < items.length; i++) {
+            const h = items[i];
+            if (!h || !String(h.text || '').trim()) continue;
+            const id = Date.now().toString() + i.toString(36) + Math.random().toString(36).slice(2, 6);
+            await pool.query(
+                'INSERT INTO pending_topics (id, text, owner, from_meeting) VALUES ($1, $2, $3, $4)',
+                [id, h.text, h.owner || '', last.rows[0].date]
+            );
+            n++;
+        }
+        if (n > 0) console.log(`Topicos pendientes: recuperadas ${n} novedades de la ultima reunion`);
+    } catch (e) {
+        console.error('No se pudieron recuperar las novedades del historial:', e.message);
+    }
+}
+
 // --- API Routes ---
 
 // Get current state
@@ -124,6 +164,7 @@ app.get('/api/data', async (req, res) => {
         const rocks = await pool.query('SELECT * FROM rocks ORDER BY created_at ASC');
         const headlines = await pool.query('SELECT * FROM headlines ORDER BY created_at ASC');
         const ids = await pool.query('SELECT * FROM ids_items ORDER BY created_at ASC');
+        const pending = await pool.query('SELECT * FROM pending_topics ORDER BY created_at ASC');
         res.json({
             currentTodos: todos.rows.map(r => ({
                 id: r.id, text: r.text, owner: r.owner,
@@ -141,6 +182,10 @@ app.get('/api/data', async (req, res) => {
                 id: r.id, topic: r.topic, identify: r.identify, discuss: r.discuss, solve: r.solve,
                 priority: r.priority || 'media', owner: r.owner || '', solve_actions: r.solve_actions || [],
                 created_at: r.created_at
+            })),
+            pending: pending.rows.map(r => ({
+                id: r.id, text: r.text, owner: r.owner || '',
+                from_meeting: r.from_meeting, created_at: r.created_at
             })),
             history: []
         });
@@ -387,6 +432,64 @@ app.post('/api/ids/:id/convert-actions-to-todos', async (req, res) => {
     } finally { client.release(); }
 });
 
+// --- TOPICOS PENDIENTES ---
+// Novedades que quedaron sin tratar: esperan aca hasta que se las lleva al IDS o se las descarta.
+app.get('/api/pending', async (req, res) => {
+    try {
+        const r = await pool.query('SELECT * FROM pending_topics ORDER BY created_at ASC');
+        res.json(r.rows.map(x => ({
+            id: x.id, text: x.text, owner: x.owner || '',
+            from_meeting: x.from_meeting, created_at: x.created_at
+        })));
+    } catch (e) { console.error(e); res.status(500).json({ error: 'DB error' }); }
+});
+
+app.delete('/api/pending/:id', async (req, res) => {
+    try {
+        await pool.query('DELETE FROM pending_topics WHERE id = $1', [req.params.id]);
+        res.json({ ok: true });
+    } catch (e) { console.error(e); res.status(500).json({ error: 'DB error' }); }
+});
+
+// Llevar varios topicos al IDS de una: crea un tema por cada uno y lo saca de pendientes.
+// body: { items: [{ kind: 'pending' | 'headline', id }] }
+app.post('/api/pending/convert-to-ids', async (req, res) => {
+    const items = Array.isArray(req.body?.items) ? req.body.items : [];
+    if (items.length === 0) return res.status(400).json({ error: 'Sin temas seleccionados' });
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+        const created = [];
+        for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            if (!it || !it.id) continue;
+            const table = it.kind === 'headline' ? 'headlines' : 'pending_topics';
+            const r = await client.query(`SELECT * FROM ${table} WHERE id = $1`, [it.id]);
+            if (r.rows.length === 0) continue;
+            const row = r.rows[0];
+            const topic = String(row.text || '').trim();
+            const owner = row.owner || '';
+            await client.query(`DELETE FROM ${table} WHERE id = $1`, [it.id]);
+            if (!topic) continue;
+            // el indice evita choques de id entre los temas del mismo lote
+            const idsId = Date.now().toString() + i.toString(36) + Math.random().toString(36).slice(2, 5);
+            await client.query(
+                'INSERT INTO ids_items (id, topic, identify, discuss, solve, priority, owner) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+                [idsId, topic, '', '', '', 'media', owner]
+            );
+            created.push({
+                id: idsId, topic, identify: '', discuss: '', solve: '',
+                priority: 'media', owner, solve_actions: [], created_at: new Date().toISOString()
+            });
+        }
+        await client.query('COMMIT');
+        res.json({ ok: true, ids: created });
+    } catch (e) {
+        await client.query('ROLLBACK');
+        console.error(e); res.status(500).json({ error: 'DB error' });
+    } finally { client.release(); }
+});
+
 // Save notes
 app.put('/api/notes', async (req, res) => {
     try {
@@ -463,6 +566,16 @@ app.post('/api/meeting/end', async (req, res) => {
 
         // Clear notes and headlines (rocks persist across meetings)
         await client.query('UPDATE notes SET content = $2 WHERE id = $1', [1, '']);
+        // Las novedades que no pasaron a IDS quedan como topicos pendientes para las proximas reuniones
+        for (let i = 0; i < currentHeadlines.length; i++) {
+            const h = currentHeadlines[i];
+            if (!String(h.text || '').trim()) continue;
+            const pid = Date.now().toString() + i.toString(36) + Math.random().toString(36).slice(2, 6);
+            await client.query(
+                'INSERT INTO pending_topics (id, text, owner, from_meeting) VALUES ($1, $2, $3, NOW())',
+                [pid, h.text, h.owner || '']
+            );
+        }
         await client.query('DELETE FROM headlines');
 
         await client.query('COMMIT');
