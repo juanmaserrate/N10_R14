@@ -98,11 +98,13 @@
         .sc-mini-table thead th.sc-mini-sticky-2 { left:260px; z-index:4; }
         .sc-mini-table tbody td.sc-mini-metric { position:sticky; left:0; background:var(--bg-secondary); z-index:2; }
         .sc-mini-table tbody td.sc-mini-target { position:sticky; left:260px; background:var(--bg-secondary); z-index:2; }
-        .sc-mini-dept td { position:sticky; left:0; background:var(--bg-secondary); z-index:2; }
+        .sc-mini-dept td { background:var(--bg-secondary); }
         .sc-mini-week { color:var(--accent-cyan) !important; text-align:center; min-width:150px; }
         .sc-mini-week.sc-mini-current { background:rgba(6,182,212,0.18) !important; color:white !important; }
         .sc-mini-target-col { color:var(--accent-amber) !important; text-align:center; min-width:90px; }
-        .sc-mini-dept td { background:rgba(59,130,246,0.10); color:var(--accent-cyan); font-weight:700; font-size:12px; letter-spacing:0.6px; text-transform:uppercase; padding:10px 12px; }
+        /* idem scorecard.html: el sticky va en el span, no en la celda (que ocupa toda la tabla) */
+        .sc-mini-dept td { background:rgba(59,130,246,0.10); padding:0; }
+        .sc-mini-dept .sc-dept-name { position:sticky; left:0; display:inline-block; padding:10px 12px; color:var(--accent-cyan); font-weight:700; font-size:12px; letter-spacing:0.6px; text-transform:uppercase; }
         .sc-mini-metric { color:var(--text-secondary); font-weight:500; min-width:260px; white-space:normal; }
         .sc-mini-target { color:var(--accent-amber); font-family:'JetBrains Mono',monospace; font-weight:700; text-align:center; font-size:14px; }
         .sc-mini-cell { font-family:'JetBrains Mono',monospace; font-weight:700; text-align:center; color:var(--text-muted); font-size:14px; }
@@ -1679,7 +1681,7 @@ function buildModalScorecard(){
 
     let body='';
     for(const dept of SCORECARD_METRICS){
-        body+=`<tr class="sc-mini-dept"><td colspan="${colCount}">${dept.dept}</td></tr>`;
+        body+=`<tr class="sc-mini-dept"><td colspan="${colCount}"><span class="sc-dept-name">${dept.dept}</span></td></tr>`;
         for(const m of dept.items){
             const t=scorecardTargets[m.key]||{value:'',comparator:'>='};
             const targetDisp=(t.value!==''&&t.value!=null)?`${t.comparator||'>='} ${formatScorecardNum(t.value, m)}`:'—';
@@ -2516,6 +2518,7 @@ const SCORECARD_METRICS = [
         { key:'admin_saldo_caja',       label:'Saldo en caja / disponibilidades', money:true },
         { key:'admin_demora_cobranza',  label:'Demora en cobranza (dias)' },
         { key:'admin_facturas_emitidas',label:'Facturas emitidas en la semana' },
+        { key:'admin_progreso_odoo',    label:'Progreso Odoo (Administracion)' },
     ]},
     { dept:'Operaciones', items:[
         { key:'ops_pedidos_armados',   label:'Pedidos armados en la semana' },
@@ -2523,11 +2526,13 @@ const SCORECARD_METRICS = [
         { key:'ops_viajes_realizados', label:'Viajes realizados' },
         { key:'ops_faltantes_stock',   label:'Faltantes de stock' },
         { key:'ops_reclamos_clientes', label:'Reclamos recibidos de clientes' },
+        { key:'ops_progreso_odoo',     label:'Progreso Odoo (Operaciones)' },
     ]},
     { dept:'Comercial', items:[
         { key:'com_licit_participamos',     label:'Licitaciones en las que participamos' },
         { key:'com_licit_ganadas',          label:'Licitaciones / lineas ganadas en la semana' },
         { key:'com_licit_perdidas_mes',     label:'Licitaciones / lineas perdidas acumuladas (mes)' },
+        { key:'com_progreso_odoo',          label:'Progreso Odoo (Comercial)' },
     ]},
     { dept:'Recursos Humanos', items:[
         { key:'rrhh_ausentes',         label:'Ausentes de cuantos' },
@@ -2535,6 +2540,7 @@ const SCORECARD_METRICS = [
         { key:'rrhh_accidentes',       label:'Accidentes o incidentes laborales' },
         { key:'rrhh_ingresos_personal', label:'Ingresos de personal en la semana' },
         { key:'rrhh_egresos_personal',  label:'Egresos de personal en la semana' },
+        { key:'rrhh_progreso_odoo',     label:'Progreso Odoo (RR.HH.)' },
     ]},
 ];
 

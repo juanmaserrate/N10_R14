@@ -45,7 +45,10 @@
         .sc-table thead th.sc-week-col.sc-current { background:rgba(6,182,212,0.18); color:white; }
         .sc-table tbody td.sc-metric { color:var(--text-secondary); font-weight:500; min-width:280px; white-space:normal; position:sticky; left:0; background:var(--bg-secondary); z-index:1; }
         .sc-table tbody tr:hover td.sc-metric { background:var(--bg-card-hover); }
-        .sc-dept-row td { background:rgba(59,130,246,0.10); color:var(--accent-cyan); font-weight:700; font-size:12px; letter-spacing:0.8px; text-transform:uppercase; padding:10px; position:sticky; left:0; }
+        /* El nombre del departamento va en un span sticky: la celda ocupa toda la tabla,
+           asi que si el sticky fuera de la celda el texto se iria de pantalla al scrollear. */
+        .sc-dept-row td { background:rgba(59,130,246,0.10); padding:0; }
+        .sc-dept-row .sc-dept-name { position:sticky; left:0; display:inline-block; padding:10px; color:var(--accent-cyan); font-weight:700; font-size:12px; letter-spacing:0.8px; text-transform:uppercase; }
         .sc-table td.sc-cell { text-align:center; }
         .sc-cell input { width:120px; padding:6px 8px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:6px; color:var(--text-primary); font-family:'JetBrains Mono',monospace; font-size:13px; text-align:center; transition:all 0.2s; }
         .sc-cell input:focus { outline:none; border-color:var(--accent-cyan); background:var(--bg-card-hover); }
@@ -102,6 +105,7 @@ const SCORECARD_METRICS = [
         { key:'admin_saldo_caja',       label:'Saldo en caja / disponibilidades', money:true },
         { key:'admin_demora_cobranza',  label:'Demora en cobranza (dias)' },
         { key:'admin_facturas_emitidas',label:'Facturas emitidas en la semana' },
+        { key:'admin_progreso_odoo',    label:'Progreso Odoo (Administracion)' },
     ]},
     { dept:'Operaciones', items:[
         { key:'ops_pedidos_armados',   label:'Pedidos armados en la semana' },
@@ -109,11 +113,13 @@ const SCORECARD_METRICS = [
         { key:'ops_viajes_realizados', label:'Viajes realizados' },
         { key:'ops_faltantes_stock',   label:'Faltantes de stock' },
         { key:'ops_reclamos_clientes', label:'Reclamos recibidos de clientes' },
+        { key:'ops_progreso_odoo',     label:'Progreso Odoo (Operaciones)' },
     ]},
     { dept:'Comercial', items:[
         { key:'com_licit_participamos',     label:'Licitaciones en las que participamos' },
         { key:'com_licit_ganadas',          label:'Licitaciones / lineas ganadas en la semana' },
         { key:'com_licit_perdidas_mes',     label:'Licitaciones / lineas perdidas acumuladas (mes)' },
+        { key:'com_progreso_odoo',          label:'Progreso Odoo (Comercial)' },
     ]},
     { dept:'Recursos Humanos', items:[
         { key:'rrhh_ausentes',         label:'Ausentes de cuantos' },
@@ -121,6 +127,7 @@ const SCORECARD_METRICS = [
         { key:'rrhh_accidentes',       label:'Accidentes o incidentes laborales' },
         { key:'rrhh_ingresos_personal', label:'Ingresos de personal en la semana' },
         { key:'rrhh_egresos_personal',  label:'Egresos de personal en la semana' },
+        { key:'rrhh_progreso_odoo',     label:'Progreso Odoo (RR.HH.)' },
     ]},
 ];
 const MONTHS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -267,7 +274,7 @@ function render(){
     let body='<tbody>';
     const colCount=allMondays.length+2;
     for(const dept of SCORECARD_METRICS){
-        body+=`<tr class="sc-dept-row"><td colspan="${colCount}">${dept.dept}</td></tr>`;
+        body+=`<tr class="sc-dept-row"><td colspan="${colCount}"><span class="sc-dept-name">${dept.dept}</span></td></tr>`;
         for(const m of dept.items){
             const t=targets[m.key]||{value:'',comparator:'>='};
             body+=`<tr><td class="sc-metric">${m.label}</td>`;
