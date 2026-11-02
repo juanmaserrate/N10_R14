@@ -103,9 +103,10 @@ const SCORECARD_METRICS = [
         { key:'admin_cuentas_cobrar',   label:'Cuentas a cobrar totales', money:true },
         { key:'admin_cuentas_pagar',    label:'Cuentas a pagar totales', money:true },
         { key:'admin_saldo_caja',       label:'Saldo en caja / disponibilidades', money:true },
-        { key:'admin_demora_cobranza',  label:'Demora en cobranza (dias)' },
+        { key:'admin_demora_cobranza',  label:'DSO - Dias de cobros sobre ventas' },
+        { key:'admin_antiguedad_cobrar',label:'Antiguedad de cuentas por cobrar' },
         { key:'admin_facturas_emitidas',label:'Facturas emitidas en la semana' },
-        { key:'admin_progreso_odoo',    label:'Progreso Odoo (Administracion)' },
+        { key:'admin_progreso_odoo',    label:'Progreso Odoo (Administracion)', percent:true },
     ]},
     { dept:'Operaciones', items:[
         { key:'ops_pedidos_armados',   label:'Pedidos armados en la semana' },
@@ -113,13 +114,13 @@ const SCORECARD_METRICS = [
         { key:'ops_viajes_realizados', label:'Viajes realizados' },
         { key:'ops_faltantes_stock',   label:'Faltantes de stock' },
         { key:'ops_reclamos_clientes', label:'Reclamos recibidos de clientes' },
-        { key:'ops_progreso_odoo',     label:'Progreso Odoo (Operaciones)' },
+        { key:'ops_progreso_odoo',     label:'Progreso Odoo (Operaciones)', percent:true },
     ]},
     { dept:'Comercial', items:[
         { key:'com_licit_participamos',     label:'Licitaciones en las que participamos' },
         { key:'com_licit_ganadas',          label:'Licitaciones / lineas ganadas en la semana' },
         { key:'com_licit_perdidas_mes',     label:'Licitaciones / lineas perdidas acumuladas (mes)' },
-        { key:'com_progreso_odoo',          label:'Progreso Odoo (Comercial)' },
+        { key:'com_progreso_odoo',          label:'Progreso Odoo (Comercial)', percent:true },
     ]},
     { dept:'Recursos Humanos', items:[
         { key:'rrhh_ausentes',         label:'Ausentes de cuantos' },
@@ -127,7 +128,7 @@ const SCORECARD_METRICS = [
         { key:'rrhh_accidentes',       label:'Accidentes o incidentes laborales' },
         { key:'rrhh_ingresos_personal', label:'Ingresos de personal en la semana' },
         { key:'rrhh_egresos_personal',  label:'Egresos de personal en la semana' },
-        { key:'rrhh_progreso_odoo',     label:'Progreso Odoo (RR.HH.)' },
+        { key:'rrhh_progreso_odoo',     label:'Progreso Odoo (RR.HH.)', percent:true },
     ]},
 ];
 const MONTHS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -140,7 +141,7 @@ for(const d of SCORECARD_METRICS) for(const m of d.items) METRIC_BY_KEY[m.key]=m
 
 function parseNum(str){
     if(str===''||str==null) return '';
-    const cleaned=String(str).replace(/[$\s]/g,'').replace(/\./g,'').replace(',','.');
+    const cleaned=String(str).replace(/[$%\s]/g,'').replace(/\./g,'').replace(',','.');
     const n=Number(cleaned);
     return isNaN(n)?'':n;
 }
@@ -149,7 +150,10 @@ function formatNum(n, key){
     const num=Number(n);
     if(isNaN(num)) return '';
     const str=num.toLocaleString('es-AR',{maximumFractionDigits:2});
-    return (key && METRIC_BY_KEY[key] && METRIC_BY_KEY[key].money) ? '$ '+str : str;
+    const m=key?METRIC_BY_KEY[key]:null;
+    if(m && m.money) return '$ '+str;
+    if(m && m.percent) return str+' %';
+    return str;
 }
 
 async function api(method, url, body){
