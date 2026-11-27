@@ -120,11 +120,6 @@
         .participant-card { display:flex; align-items:center; gap:12px; padding:14px; border-radius:var(--radius-sm); margin-bottom:8px; transition:all 0.2s; cursor:default; border:1px solid transparent; }
         .participant-card:hover { background:var(--bg-card-hover); border-color:var(--border-subtle); }
         .avatar { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; color:white; flex-shrink:0; }
-        .avatar-gv { background:linear-gradient(135deg,#f59e0b,#d97706); }
-        .avatar-sr { background:linear-gradient(135deg,#3b82f6,#2563eb); }
-        .avatar-is { background:linear-gradient(135deg,#10b981,#059669); }
-        .avatar-gr { background:linear-gradient(135deg,#8b5cf6,#7c3aed); }
-        .avatar-jp { background:linear-gradient(135deg,#f43f5e,#e11d48); }
         .participant-info { flex:1; }
         .participant-name { font-size:14px; font-weight:600; color:var(--text-primary); }
         .participant-role { font-size:11px; color:var(--text-muted); margin-top:2px; }
@@ -356,6 +351,45 @@
         .pick-all { display:flex; align-items:center; gap:8px; margin-right:auto; font-size:12px; color:var(--text-secondary); cursor:pointer; }
         .pick-all input { width:16px; height:16px; accent-color:#8b5cf6; cursor:pointer; }
 
+        /* Ajustes de la reunion */
+        .btn-settings { background:rgba(100,116,139,0.15); border:1px solid rgba(148,163,184,0.3); color:var(--text-secondary); }
+        .btn-settings:hover { background:rgba(100,116,139,0.28); color:var(--text-primary); }
+        .set-modal { display:flex; flex-direction:column; width:min(860px,100%); max-height:88vh; background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:20px; box-shadow:0 25px 80px rgba(0,0,0,0.5); animation:slideUp 0.3s ease; }
+        .set-tabs { display:flex; gap:6px; padding:0 24px; border-bottom:1px solid var(--border-subtle); flex-wrap:wrap; }
+        .set-tab { padding:12px 16px; background:none; border:none; border-bottom:2px solid transparent; color:var(--text-muted); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+        .set-tab:hover { color:var(--text-secondary); }
+        .set-tab.active { color:var(--accent-cyan); border-bottom-color:var(--accent-cyan); }
+        .set-body { flex:1; overflow-y:auto; padding:18px 24px; }
+        .set-help { font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:14px; }
+        .set-row { display:flex; align-items:flex-start; gap:8px; padding:10px; margin-bottom:8px; background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:10px; flex-wrap:wrap; }
+        .set-row.set-row-new { border-color:rgba(6,182,212,0.45); background:rgba(6,182,212,0.06); }
+        .set-field { display:flex; flex-direction:column; gap:4px; }
+        .set-field-grow { flex:1; min-width:140px; }
+        .set-label { font-size:9px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--text-muted); }
+        .set-input { background:rgba(255,255,255,0.04); border:1px solid var(--border-subtle); border-radius:8px; padding:8px 10px; color:var(--text-primary); font-family:'Inter',sans-serif; font-size:13px; outline:none; width:100%; }
+        .set-input:focus { border-color:var(--accent-cyan); }
+        .set-input-code { width:64px; text-transform:uppercase; font-weight:700; text-align:center; font-family:'JetBrains Mono',monospace; }
+        .set-input-min { width:78px; text-align:center; font-family:'JetBrains Mono',monospace; font-weight:700; }
+        .set-input-sel { cursor:pointer; }
+        .set-input-sel option { background:var(--bg-card); color:var(--text-primary); }
+        .set-swatches { display:flex; gap:5px; flex-wrap:wrap; max-width:132px; }
+        .set-swatch { width:20px; height:20px; border-radius:6px; border:2px solid transparent; cursor:pointer; padding:0; }
+        .set-swatch.selected { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.25); }
+        .set-row-actions { display:flex; align-items:center; gap:4px; margin-left:auto; align-self:center; }
+        .set-mini-btn { width:26px; height:26px; border-radius:7px; background:rgba(255,255,255,0.05); border:1px solid var(--border-subtle); color:var(--text-secondary); font-size:12px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+        .set-mini-btn:hover:not(:disabled) { background:rgba(255,255,255,0.12); color:var(--text-primary); }
+        .set-mini-btn:disabled { opacity:0.3; cursor:not-allowed; }
+        .set-mini-btn.danger { background:rgba(244,63,94,0.10); border-color:rgba(244,63,94,0.3); color:#f43f5e; }
+        .set-mini-btn.danger:hover { background:rgba(244,63,94,0.22); }
+        .set-add { width:100%; padding:9px 12px; margin-top:4px; background:rgba(6,182,212,0.08); border:1px dashed rgba(6,182,212,0.45); color:var(--accent-cyan); border-radius:8px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+        .set-add:hover { background:rgba(6,182,212,0.18); }
+        .set-step-num { width:28px; height:28px; border-radius:8px; background:rgba(59,130,246,0.15); color:var(--accent-blue); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; align-self:center; }
+        .set-total { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:12px 14px; background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.3); border-radius:10px; font-size:13px; color:var(--text-secondary); }
+        .set-total strong { font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--accent-cyan); }
+        .set-text-field { margin-bottom:14px; }
+        .set-foot { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 24px; border-top:1px solid var(--border-subtle); }
+        .set-warn { flex:1; min-width:180px; font-size:11px; color:var(--accent-amber); }
+
         /* Done todos collapsible in sidebar */
         .todo-done-section { margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-subtle); }
         .todo-done-toggle { background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.25); color:var(--accent-emerald); width:100%; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
@@ -534,6 +568,7 @@
         <button class="btn-ctrl btn-scorecard visible" onclick="window.open('/scorecard.html','_blank')">Scorecard &#8599;</button>
         <button class="btn-ctrl btn-history visible" onclick="toggleHistory()">Historial</button>
         <button class="btn-ctrl btn-pending visible" onclick="openPendingDoc()" title="Imprimir o descargar las novedades y temas IDS pendientes">🖨️ Pendientes</button>
+        <button class="btn-ctrl btn-settings visible" onclick="openSettings()" title="Editar participantes, agenda y textos de la reunion">&#9881; Ajustes</button>
         <button class="btn-ctrl btn-prev" id="btnPrev" onclick="prevStep()">&#9664; Anterior</button>
         <button class="btn-ctrl btn-reset" id="btnReset" onclick="confirmReset()">&#8635; Reiniciar</button>
         <button class="btn-start-meeting" id="btnStartMeeting" onclick="showWelcome()">Iniciar Reunion</button>
@@ -543,31 +578,7 @@
 <div class="main">
     <aside class="sidebar-left">
         <div class="section-label">Participantes</div>
-        <div class="participant-card">
-            <div class="avatar avatar-gv">GV</div>
-            <div class="participant-info"><div class="participant-name">German Veiga</div><div class="participant-role">Dueño</div></div>
-            <span class="participant-badge badge-visionario">Visionario</span>
-        </div>
-        <div class="participant-card">
-            <div class="avatar avatar-jp">JP</div>
-            <div class="participant-info"><div class="participant-name">Juan Paz Biar</div><div class="participant-role">Jefe de Finanzas</div></div>
-            <span class="participant-badge badge-gerente">Jefe</span>
-        </div>
-        <div class="participant-card">
-            <div class="avatar avatar-sr">SR</div>
-            <div class="participant-info"><div class="participant-name">Santiago Rivera</div><div class="participant-role">Gte. Administracion</div></div>
-            <span class="participant-badge badge-integrador">Integrador</span>
-        </div>
-        <div class="participant-card">
-            <div class="avatar avatar-is">IS</div>
-            <div class="participant-info"><div class="participant-name">Ignacio Spera</div><div class="participant-role">Jefe de Recursos Humanos</div></div>
-            <span class="participant-badge badge-gerente">Jefe</span>
-        </div>
-        <div class="participant-card">
-            <div class="avatar avatar-gr">GR</div>
-            <div class="participant-info"><div class="participant-name">Gabriel Rivara</div><div class="participant-role">Gte. Operaciones</div></div>
-            <span class="participant-badge badge-gerente">Gerente</span>
-        </div>
+        <div id="participantsList"></div>
         <div class="eos-section">
             <div class="section-label">Componentes EOS</div>
             <div class="eos-component"><div class="eos-dot" style="background:#3b82f6"></div><span>Vision</span></div>
@@ -700,6 +711,31 @@
     </div>
 </div>
 
+<!-- Ajustes de la reunion -->
+<div class="pick-overlay" id="settingsOverlay">
+    <div class="set-modal">
+        <div class="pick-head">
+            <div>
+                <div class="pick-title">&#9881; Ajustes de la reunión</div>
+                <div class="pick-sub">Participantes, tiempos de cada paso y textos. Se guardan para todos.</div>
+            </div>
+            <button class="pick-close" onclick="closeSettings()" title="Cerrar">&times;</button>
+        </div>
+        <div class="set-tabs">
+            <button class="set-tab active" data-tab="personas" onclick="setSettingsTab('personas')">Participantes</button>
+            <button class="set-tab" data-tab="agenda" onclick="setSettingsTab('agenda')">Agenda y tiempos</button>
+            <button class="set-tab" data-tab="textos" onclick="setSettingsTab('textos')">Textos</button>
+        </div>
+        <div class="set-body" id="settingsBody"></div>
+        <div class="set-foot">
+            <div class="set-warn" id="settingsWarn"></div>
+            <button class="modal-btn modal-btn-secondary" onclick="restoreSettingsDefaults()">Volver a los valores originales</button>
+            <button class="modal-btn modal-btn-secondary" onclick="closeSettings()">Cancelar</button>
+            <button class="modal-btn modal-btn-primary" id="settingsSave" onclick="saveSettings()">Guardar</button>
+        </div>
+    </div>
+</div>
+
 <!-- Selector: traer topicos pendientes al IDS -->
 <div class="pick-overlay" id="pendingPickerOverlay">
     <div class="pick-modal">
@@ -731,19 +767,55 @@
 </div>
 
 <script>
-const agenda = [
-    { id:'segue', step:1, name:'Segue / Resumen Rapido', desc:'Cada participante comparte algo positivo (personal o profesional)', duration:5*60 },
-    { id:'scorecard', step:2, name:'Scorecard', desc:'Revision de los indicadores de actividad semanal (5-15 numeros)', duration:5*60 },
-    { id:'rocks', step:3, name:'Rock Review', desc:'Estado de las Rocas del trimestre - On Track / Off Track', duration:5*60 },
-    { id:'headlines', step:4, name:'Headlines', desc:'Noticias relevantes de empleados y clientes', duration:5*60 },
-    { id:'todos', step:5, name:'To-Dos', desc:'Revision de tareas comprometidas la semana anterior', duration:5*60 },
-    { id:'ids', step:6, name:'IDS - Identificar, Discutir, Solucionar', desc:'Resolver los 3 temas mas importantes usando el metodo IDS', duration:60*60, isIDS:true },
-    { id:'conclude', step:7, name:'Cierre y Conclusion', desc:'Confirmar To-Dos, mensajes a comunicar y calificar la reunion', duration:5*60 }
-];
+// === CONFIGURACION DE LA REUNION (editable desde Ajustes, guardada en el servidor) ===
+// Los pasos de la agenda son los 7 de la reunion Nivel 10: se pueden renombrar y
+// cambiarles el tiempo, pero no agregarse ni quitarse (cada uno tiene su pantalla).
+const DEFAULT_SETTINGS = {
+    participants: [
+        { code:'JP', name:'Juan Paz Biar',   role:'Jefe de Finanzas',         badge:'Jefe',       color:'rosa' },
+        { code:'SR', name:'Santiago Rivera', role:'Gte. Administracion',      badge:'Integrador', color:'azul' },
+        { code:'IS', name:'Ignacio Spera',   role:'Jefe de Recursos Humanos', badge:'Jefe',       color:'esmeralda' },
+        { code:'GR', name:'Gabriel Rivara',  role:'Gte. Operaciones',         badge:'Gerente',    color:'violeta' },
+        { code:'GV', name:'German Veiga',    role:'Dueño',                    badge:'Visionario', color:'ambar' },
+    ],
+    agenda: [
+        { id:'segue',     name:'Segue / Resumen Rapido',              desc:'Cada participante comparte algo positivo (personal o profesional)', minutes:5 },
+        { id:'scorecard', name:'Scorecard',                           desc:'Revision de los indicadores de actividad semanal (5-15 numeros)',   minutes:5 },
+        { id:'rocks',     name:'Rock Review',                         desc:'Estado de las Rocas del trimestre - On Track / Off Track',          minutes:5 },
+        { id:'headlines', name:'Headlines',                           desc:'Noticias relevantes de empleados y clientes',                       minutes:5 },
+        { id:'todos',     name:'To-Dos',                              desc:'Revision de tareas comprometidas la semana anterior',               minutes:5 },
+        { id:'ids',       name:'IDS - Identificar, Discutir, Solucionar', desc:'Resolver los 3 temas mas importantes usando el metodo IDS',     minutes:60, isIDS:true },
+        { id:'conclude',  name:'Cierre y Conclusion',                 desc:'Confirmar To-Dos, mensajes a comunicar y calificar la reunion',     minutes:5 },
+    ],
+    texts: {
+        logo:'N10',
+        title:'Reunion Nivel 10',
+        subtitle:'EOS - Equipo de Liderazgo',
+        welcomeTitle:'Bienvenidos',
+        welcomeSubtitle:'Reunión Nivel 10',
+        welcomeNotice:'Recuerden, por favor, que durante **90 minutos** no podremos utilizar los teléfonos celulares.',
+    }
+};
 
-const participants = ['JP','SR','IS','GR','GV'];
-const participantNames = {GV:'German Veiga',JP:'Juan Paz Biar',SR:'Santiago Rivera',IS:'Ignacio Spera',GR:'Gabriel Rivara'};
-const participantColors = {GV:'avatar-gv',JP:'avatar-jp',SR:'avatar-sr',IS:'avatar-is',GR:'avatar-gr'};
+const AVATAR_COLORS = [
+    { key:'ambar',     from:'#f59e0b', to:'#d97706' },
+    { key:'azul',      from:'#3b82f6', to:'#2563eb' },
+    { key:'esmeralda', from:'#10b981', to:'#059669' },
+    { key:'violeta',   from:'#8b5cf6', to:'#7c3aed' },
+    { key:'rosa',      from:'#f43f5e', to:'#e11d48' },
+    { key:'cyan',      from:'#06b6d4', to:'#0891b2' },
+    { key:'lima',      from:'#84cc16', to:'#65a30d' },
+    { key:'fucsia',    from:'#d946ef', to:'#c026d3' },
+    { key:'gris',      from:'#64748b', to:'#475569' },
+];
+const EOS_BADGES = ['Visionario','Integrador','Gerente','Jefe'];
+
+let settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+let agenda = [];                 // se arma desde settings.agenda en applySettings()
+let participants = [];           // siglas, en el orden configurado
+let participantNames = {};
+let participantStyles = {};      // sigla -> style del avatar
+
 let meetingStarted=false, currentStep=-1, stepTimeRemaining=0, totalTimeRemaining=90*60;
 let timerInterval=null, totalTimerInterval=null, isPaused=false;
 let todos=[], rocks=[], headlines=[], pendingTopics=[];
@@ -797,18 +869,334 @@ function historicalAvgRating(n){
 }
 
 // === INIT ===
-function init() {
+async function init() {
     const now = new Date();
     const days=['Domingo','Lunes','Martes','Miercoles','Jueves','Viernes','Sabado'];
     const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
     document.getElementById('meetingDate').textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} - ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-    renderAgenda();
-    initRatings();
-    initCheckins();
+    await loadSettings();   // participantes, agenda y textos; tambien hace los primeros renders
     renderIdsIssues();
     loadData();
     loadScorecard();
     loadHistory();
+}
+
+// === AJUSTES: cargar y aplicar ===
+function colorStyle(key){
+    const c=AVATAR_COLORS.find(x=>x.key===key) || AVATAR_COLORS[AVATAR_COLORS.length-1];
+    return `background:linear-gradient(135deg,${c.from},${c.to})`;
+}
+function avatarStyle(code){ return participantStyles[code] || colorStyle('gris'); }
+function badgeClass(badge){
+    const b=String(badge||'').toLowerCase();
+    if(b==='visionario') return 'badge-visionario';
+    if(b==='integrador') return 'badge-integrador';
+    return 'badge-gerente';
+}
+// Lo que va entre **asteriscos** se muestra resaltado
+function mdBold(s){ return escHtml(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'); }
+
+async function loadSettings(){
+    try {
+        const saved=await api('GET','/api/settings');
+        if(saved && typeof saved==='object' && !Array.isArray(saved)) settings=normalizeSettings(saved);
+    } catch(e){ /* sin servidor: quedan los valores por defecto */ }
+    applySettings();
+}
+
+// Completa lo que falte con los valores por defecto (y descarta pasos desconocidos)
+function normalizeSettings(raw){
+    const out={};
+    const parts=Array.isArray(raw.participants)?raw.participants.filter(p=>p&&String(p.code||'').trim()):[];
+    out.participants = parts.length ? parts.map(p=>({
+        code:String(p.code).trim().toUpperCase().slice(0,3),
+        name:String(p.name||'').trim() || String(p.code).trim().toUpperCase(),
+        role:String(p.role||'').trim(),
+        badge:String(p.badge||'').trim(),
+        color:AVATAR_COLORS.some(c=>c.key===p.color)?p.color:'gris',
+    })) : JSON.parse(JSON.stringify(DEFAULT_SETTINGS.participants));
+    out.agenda = DEFAULT_SETTINGS.agenda.map(def=>{
+        const s=(Array.isArray(raw.agenda)?raw.agenda:[]).find(a=>a&&a.id===def.id)||{};
+        const min=Number(s.minutes);
+        return {
+            id:def.id,
+            name:String(s.name||'').trim()||def.name,
+            desc:(s.desc!==undefined&&s.desc!==null)?String(s.desc):def.desc,
+            minutes:(isFinite(min)&&min>0)?Math.min(240,Math.round(min)):def.minutes,
+            isIDS:!!def.isIDS,
+        };
+    });
+    out.texts = Object.assign({}, DEFAULT_SETTINGS.texts, (raw.texts&&typeof raw.texts==='object')?raw.texts:{});
+    return out;
+}
+
+function applySettings(){
+    const list=settings.participants||[];
+    participants=list.map(p=>p.code);
+    participantNames={}; participantStyles={};
+    list.forEach(p=>{ participantNames[p.code]=p.name||p.code; participantStyles[p.code]=colorStyle(p.color); });
+
+    agenda=(settings.agenda||[]).map((a,i)=>({
+        id:a.id, step:i+1, name:a.name, desc:a.desc, isIDS:!!a.isIDS, duration:Math.max(1,Number(a.minutes||1))*60
+    }));
+
+    // Conservar lo ya cargado de quienes siguen en la lista; los nuevos arrancan vacios
+    const prevRatings=ratings, prevCheckins=checkins;
+    ratings={}; checkins={};
+    participants.forEach(p=>{
+        ratings[p]=prevRatings[p]||0;
+        checkins[p]=prevCheckins[p]||{text:'',done:false};
+    });
+
+    if(!meetingStarted){
+        totalTimeRemaining=agenda.reduce((a,b)=>a+b.duration,0);
+        const el=document.getElementById('totalTimer');
+        if(el){ el.textContent=formatTime(totalTimeRemaining); el.className='total-timer-value'; }
+    }
+
+    applyTexts();
+    renderParticipants();
+    renderAgenda();
+    renderRatingRows();
+    renderCheckinList();
+    fillOwnerSelects();
+    updateCounters();
+}
+
+function applyTexts(){
+    const t=settings.texts||{};
+    const set=(sel,val)=>{ const el=document.querySelector(sel); if(el) el.textContent=val||''; };
+    set('.logo-mark', t.logo);
+    set('.welcome-logo', t.logo);
+    set('.header-title', t.title);
+    set('.header-subtitle', t.subtitle);
+    set('.welcome-title', t.welcomeTitle);
+    set('.welcome-subtitle', t.welcomeSubtitle);
+    const notice=document.querySelector('.welcome-notice-text');
+    if(notice) notice.innerHTML=mdBold(t.welcomeNotice||'');
+    document.title=`${t.title||'Reunion N10'} - EOS Level 10 Meeting`;
+}
+
+function renderParticipants(){
+    const c=document.getElementById('participantsList');
+    if(!c) return;
+    const list=settings.participants||[];
+    if(list.length===0){
+        c.innerHTML='<div style="color:var(--text-muted);font-size:12px;padding:10px;text-align:center">Sin participantes. Agregalos desde Ajustes.</div>';
+        return;
+    }
+    c.innerHTML=list.map(p=>`<div class="participant-card">
+        <div class="avatar" style="${avatarStyle(p.code)}">${escHtml(p.code)}</div>
+        <div class="participant-info"><div class="participant-name">${escHtml(p.name||p.code)}</div><div class="participant-role">${escHtml(p.role||'')}</div></div>
+        ${p.badge?`<span class="participant-badge ${badgeClass(p.badge)}">${escHtml(p.badge)}</span>`:''}
+    </div>`).join('');
+}
+
+// Los tres selectores fijos del panel (rocas, novedades, to-dos)
+function fillOwnerSelects(){
+    ['rockOwner','headlineOwner','todoOwner'].forEach(id=>{
+        const sel=document.getElementById(id);
+        if(!sel) return;
+        const prev=sel.value;
+        sel.innerHTML=ownerOpts();
+        if(participants.includes(prev)) sel.value=prev;
+    });
+}
+
+// === AJUSTES: panel de edicion ===
+// Se trabaja sobre una copia; recien al Guardar se manda al servidor y se aplica.
+let settingsDraft=null, settingsTab='personas';
+
+function openSettings(){
+    settingsDraft=normalizeSettings(JSON.parse(JSON.stringify(settings)));
+    settingsTab='personas';
+    renderSettings();
+    document.getElementById('settingsOverlay').classList.add('show');
+}
+function closeSettings(){
+    document.getElementById('settingsOverlay').classList.remove('show');
+    settingsDraft=null;
+}
+function setSettingsTab(tab){ settingsTab=tab; renderSettings(); }
+
+function renderSettings(){
+    if(!settingsDraft) return;
+    document.querySelectorAll('.set-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===settingsTab));
+    const body=document.getElementById('settingsBody');
+    if(settingsTab==='personas') body.innerHTML=settingsPersonasHtml();
+    else if(settingsTab==='agenda') body.innerHTML=settingsAgendaHtml();
+    else body.innerHTML=settingsTextosHtml();
+    const warn=document.getElementById('settingsWarn');
+    if(warn) warn.textContent = meetingStarted
+        ? 'La reunión está en curso: los cambios se ven al instante, pero los tiempos nuevos recién corren en los pasos que faltan.'
+        : '';
+}
+
+function settingsPersonasHtml(){
+    const list=settingsDraft.participants;
+    let html='<div class="set-help">La <strong>sigla</strong> identifica a la persona en to-dos, rocas, novedades y temas IDS. El orden de la lista es el del check-in y el de las calificaciones.</div>';
+    html+=list.map((p,i)=>{
+        const badgeOpts=['<option value="">Sin rol</option>'].concat(
+            EOS_BADGES.map(b=>`<option value="${b}" ${p.badge===b?'selected':''}>${b}</option>`)
+        ).join('');
+        const swatches=AVATAR_COLORS.map(c=>
+            `<button class="set-swatch ${p.color===c.key?'selected':''}" style="background:linear-gradient(135deg,${c.from},${c.to})" onclick="setPartColor(${i},'${c.key}')" title="${c.key}"></button>`
+        ).join('');
+        return `<div class="set-row">
+            <div class="set-field"><label class="set-label">Sigla</label>
+                <input class="set-input set-input-code" maxlength="3" value="${escHtml(p.code)}" oninput="updPart(${i},'code',this.value)"></div>
+            <div class="set-field set-field-grow"><label class="set-label">Nombre</label>
+                <input class="set-input" value="${escHtml(p.name)}" oninput="updPart(${i},'name',this.value)" placeholder="Nombre y apellido"></div>
+            <div class="set-field set-field-grow"><label class="set-label">Puesto</label>
+                <input class="set-input" value="${escHtml(p.role)}" oninput="updPart(${i},'role',this.value)" placeholder="Gte. Operaciones"></div>
+            <div class="set-field"><label class="set-label">Rol EOS</label>
+                <select class="set-input set-input-sel" onchange="updPart(${i},'badge',this.value)">${badgeOpts}</select></div>
+            <div class="set-field"><label class="set-label">Color</label><div class="set-swatches">${swatches}</div></div>
+            <div class="set-row-actions">
+                <button class="set-mini-btn" ${i===0?'disabled':''} onclick="movePart(${i},-1)" title="Subir">&#9650;</button>
+                <button class="set-mini-btn" ${i===list.length-1?'disabled':''} onclick="movePart(${i},1)" title="Bajar">&#9660;</button>
+                <button class="set-mini-btn danger" onclick="delPart(${i})" title="Quitar">&times;</button>
+            </div>
+        </div>`;
+    }).join('');
+    html+=`<button class="set-add" onclick="addPart()">+ Agregar persona</button>`;
+    return html;
+}
+
+function settingsAgendaHtml(){
+    const list=settingsDraft.agenda;
+    let html='<div class="set-help">Podés cambiar el nombre, la descripción y los minutos de cada paso. Los siete pasos son fijos porque cada uno tiene su pantalla.</div>';
+    html+=list.map((a,i)=>`<div class="set-row">
+        <div class="set-step-num">${i+1}</div>
+        <div class="set-field set-field-grow"><label class="set-label">Paso</label>
+            <input class="set-input" value="${escHtml(a.name)}" oninput="updStep(${i},'name',this.value)"></div>
+        <div class="set-field set-field-grow"><label class="set-label">Descripcion</label>
+            <input class="set-input" value="${escHtml(a.desc)}" oninput="updStep(${i},'desc',this.value)"></div>
+        <div class="set-field"><label class="set-label">Minutos</label>
+            <input class="set-input set-input-min" type="number" min="1" max="240" value="${a.minutes}" oninput="updStep(${i},'minutes',this.value)"></div>
+    </div>`).join('');
+    html+=`<div class="set-total"><span>Duración total de la reunión</span><strong id="setTotalVal">${draftTotalLabel()}</strong></div>`;
+    return html;
+}
+
+function settingsTextosHtml(){
+    const t=settingsDraft.texts;
+    const field=(key,label,ph)=>`<div class="set-text-field"><label class="set-label">${label}</label>
+        <input class="set-input" value="${escHtml(t[key]||'')}" oninput="updText('${key}',this.value)" placeholder="${escHtml(ph||'')}"></div>`;
+    return `<div class="set-help">Encabezado de la pantalla y textos de la pantalla de bienvenida que aparece al tocar "Iniciar Reunion".</div>
+        ${field('logo','Sigla del logo','N10')}
+        ${field('title','Titulo','Reunion Nivel 10')}
+        ${field('subtitle','Subtitulo','EOS - Equipo de Liderazgo')}
+        ${field('welcomeTitle','Bienvenida: titulo','Bienvenidos')}
+        ${field('welcomeSubtitle','Bienvenida: subtitulo','Reunión Nivel 10')}
+        <div class="set-text-field"><label class="set-label">Bienvenida: recordatorio</label>
+            <textarea class="set-input" style="min-height:70px;resize:vertical" oninput="updText('welcomeNotice',this.value)">${escHtml(t.welcomeNotice||'')}</textarea>
+            <div class="set-help" style="margin:6px 0 0">Lo que pongas entre **dos asteriscos** se muestra resaltado.</div></div>`;
+}
+
+function draftTotalLabel(){
+    const min=(settingsDraft.agenda||[]).reduce((a,b)=>a+(Number(b.minutes)||0),0);
+    const h=Math.floor(min/60), m=min%60;
+    return h>0 ? `${h} h ${m} min` : `${min} min`;
+}
+
+function updPart(i,field,value){
+    const p=settingsDraft.participants[i];
+    if(!p) return;
+    p[field] = field==='code' ? String(value).toUpperCase().slice(0,3) : value;
+}
+function setPartColor(i,key){
+    if(!settingsDraft.participants[i]) return;
+    settingsDraft.participants[i].color=key;
+    renderSettings();
+}
+function movePart(i,delta){
+    const list=settingsDraft.participants, j=i+delta;
+    if(j<0||j>=list.length) return;
+    [list[i],list[j]]=[list[j],list[i]];
+    renderSettings();
+}
+function addPart(){
+    const usados=settingsDraft.participants.map(p=>p.color);
+    const libre=(AVATAR_COLORS.find(c=>!usados.includes(c.key))||AVATAR_COLORS[0]).key;
+    settingsDraft.participants.push({ code:'', name:'', role:'', badge:'', color:libre });
+    renderSettings();
+    setTimeout(()=>{
+        const inputs=document.querySelectorAll('#settingsBody .set-input-code');
+        const last=inputs[inputs.length-1];
+        if(last) last.focus();
+    },10);
+}
+function delPart(i){
+    const p=settingsDraft.participants[i];
+    if(!p) return;
+    const code=p.code;
+    const usos=[
+        ...todos.filter(t=>t.owner===code),
+        ...rocks.filter(r=>r.owner===code),
+        ...headlines.filter(h=>h.owner===code),
+        ...idsIssues.filter(x=>x.owner===code),
+        ...pendingTopics.filter(x=>x.owner===code),
+    ].length;
+    const quien=p.name||code||'esta persona';
+    const aviso=usos>0
+        ? `\n\nTiene ${usos} item(s) asignados (to-dos, rocas, novedades o temas). No se borran: van a seguir mostrando la sigla ${code}.`
+        : '';
+    if(!confirm(`¿Sacar a ${quien} de la reunión?${aviso}`)) return;
+    settingsDraft.participants.splice(i,1);
+    renderSettings();
+}
+
+function updStep(i,field,value){
+    const a=settingsDraft.agenda[i];
+    if(!a) return;
+    a[field]= field==='minutes' ? value : value;
+    if(field==='minutes'){
+        const el=document.getElementById('setTotalVal');
+        if(el) el.textContent=draftTotalLabel();
+    }
+}
+function updText(key,value){ settingsDraft.texts[key]=value; }
+
+function restoreSettingsDefaults(){
+    if(!confirm('¿Volver a los participantes, tiempos y textos originales?\n\nTodavía podés cancelar sin guardar.')) return;
+    settingsDraft=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    renderSettings();
+}
+
+async function saveSettings(){
+    const d=settingsDraft;
+    if(!d) return;
+    const parts=(d.participants||[]).map(p=>({
+        code:String(p.code||'').trim().toUpperCase().slice(0,3),
+        name:String(p.name||'').trim(),
+        role:String(p.role||'').trim(),
+        badge:String(p.badge||'').trim(),
+        color:p.color||'gris',
+    }));
+    if(parts.length===0){ alert('Tiene que haber al menos una persona.'); setSettingsTab('personas'); return; }
+    if(parts.some(p=>!p.code)){ alert('Falta la sigla de alguna persona.'); setSettingsTab('personas'); return; }
+    const codes=parts.map(p=>p.code);
+    const dup=codes.find((c,i)=>codes.indexOf(c)!==i);
+    if(dup){ alert(`La sigla "${dup}" está repetida. Cada persona necesita una distinta.`); setSettingsTab('personas'); return; }
+    parts.forEach(p=>{ if(!p.name) p.name=p.code; });
+    d.participants=parts;
+    d.agenda=(d.agenda||[]).map(a=>({ ...a, minutes:Math.max(1,Math.min(240,Math.round(Number(a.minutes)||1))) }));
+
+    const btn=document.getElementById('settingsSave');
+    if(btn){ btn.disabled=true; btn.textContent='Guardando...'; }
+    try { await api('PUT','/api/settings', d); }
+    catch(e){
+        alert('No se pudo guardar en el servidor. Probá de nuevo.');
+        if(btn){ btn.disabled=false; btn.textContent='Guardar'; }
+        return;
+    }
+    settings=normalizeSettings(d);
+    applySettings();
+    if(btn){ btn.disabled=false; btn.textContent='Guardar'; }
+    closeSettings();
+    // refrescar el paso abierto para que tome nombres y responsables nuevos
+    if(meetingStarted && currentStep>=0 && currentStep<agenda.length) showModal(agenda[currentStep]);
 }
 
 // === CHECK-INS ===
@@ -827,7 +1215,7 @@ function renderCheckinList(){
         const status=ck.done?'<span class="checkin-status done">&#10003; Listo</span>':'<span class="checkin-status pending">Pendiente</span>';
         const text=ck.text?`"${ck.text}"`:'Sin resumen aun...';
         return `<div class="checkin-participant-row ${cls}">
-            <div class="checkin-user-badge avatar ${participantColors[p]}">${p}</div>
+            <div class="checkin-user-badge avatar" style="${avatarStyle(p)}">${p}</div>
             <div class="checkin-text ${ck.text?'':'empty'}">${text}</div>
             ${status}
         </div>`;
@@ -860,7 +1248,7 @@ function showCheckinPopup(idx){
     const wasOpen=document.getElementById('modalOverlay').classList.contains('show');
     modal.innerHTML=`
         <div class="checkin-popup">
-            <div class="checkin-avatar-big avatar ${participantColors[p]}">${p}</div>
+            <div class="checkin-avatar-big avatar" style="${avatarStyle(p)}">${p}</div>
             <div class="checkin-participant-name">${participantNames[p]}</div>
             <div class="checkin-prompt">Compartir algo positivo (personal o profesional)</div>
             <textarea class="checkin-input" id="checkinTextarea" placeholder="Escribi tu resumen rapido aqui..." autofocus>${checkins[p]?.text||''}</textarea>
@@ -1559,7 +1947,7 @@ function restoreModal(){
 
 function resetMeeting(){
     clearInterval(timerInterval); clearInterval(totalTimerInterval);
-    meetingStarted=false; currentStep=-1; stepTimeRemaining=0; totalTimeRemaining=90*60; isPaused=false;
+    meetingStarted=false; currentStep=-1; stepTimeRemaining=0; totalTimeRemaining=totalMeetingSeconds(); isPaused=false;
     isMinimized=false;
     document.getElementById('floatingTimer').classList.remove('visible');
     participants.forEach(p => ratings[p] = 0);
@@ -1568,7 +1956,7 @@ function resetMeeting(){
     document.getElementById('btnStartMeeting').disabled=false;
     document.getElementById('btnReset').classList.remove('visible');
     document.getElementById('btnPrev').classList.remove('visible');
-    document.getElementById('totalTimer').textContent='90:00';
+    document.getElementById('totalTimer').textContent=formatTime(totalTimeRemaining);
     document.getElementById('totalTimer').className='total-timer-value';
     document.getElementById('progressPercent').textContent='0%';
     document.getElementById('progressFill').style.width='0%';
@@ -1583,6 +1971,7 @@ function resetMeeting(){
 
 // === TIMERS ===
 function formatTime(s){ if(s<0)s=0; return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function totalMeetingSeconds(){ return agenda.reduce((a,b)=>a+b.duration,0); }
 
 function updateStepTimer(){
     const item=agenda[currentStep];
@@ -1786,7 +2175,7 @@ function buildModalSegue(){
     const list=participants.map(p=>{
         const ck=checkins[p]||{text:'',done:false};
         return `<div style="display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-subtle)">
-            <div class="avatar ${participantColors[p]}" style="width:36px;height:36px;font-size:13px;flex-shrink:0">${p}</div>
+            <div class="avatar" style="${avatarStyle(p)};width:36px;height:36px;font-size:13px;flex-shrink:0">${p}</div>
             <div style="flex:1;min-width:0">
                 <div style="font-size:13px;font-weight:600;color:var(--text-primary)">${participantNames[p]}</div>
                 <div style="font-size:12px;color:${ck.done?'var(--text-secondary)':'var(--text-muted)'};margin-top:2px;font-style:${ck.text?'normal':'italic'}">${ck.text?`"${ck.text}"`:'Sin resumen'}</div>
@@ -2282,15 +2671,21 @@ function setIDS(el){ document.querySelectorAll('.ids-step').forEach(e=>e.classLi
 
 // === PER-USER RATING ===
 function initRatings(){
+    participants.forEach(p=>{ ratings[p]=0; });
+    renderRatingRows();
+}
+
+// Dibuja las filas respetando lo ya calificado (se usa tambien al cambiar los participantes)
+function renderRatingRows(){
     const container=document.getElementById('ratingRows');
-    let html='';
-    participants.forEach(p=>{
-        ratings[p]=0;
-        html+=`<div class="rating-row"><span class="rating-user-label">${p}</span><div class="rating-user-stars" id="stars-${p}">`;
-        for(let i=1;i<=10;i++) html+=`<div class="star" onclick="setUserRating('${p}',${i})">${i}</div>`;
-        html+='</div></div>';
-    });
-    container.innerHTML=html;
+    if(!container) return;
+    container.innerHTML=participants.map(p=>{
+        const val=ratings[p]||0;
+        let stars='';
+        for(let i=1;i<=10;i++) stars+=`<div class="star${val>=i?' selected':''}" onclick="setUserRating('${p}',${i})">${i}</div>`;
+        return `<div class="rating-row"><span class="rating-user-label">${p}</span><div class="rating-user-stars" id="stars-${p}">${stars}</div></div>`;
+    }).join('');
+    updateAvgRating();
 }
 
 function setUserRating(user,n){

@@ -104,6 +104,14 @@ async function initDB() {
         )
     `);
     if (pendingIsNew) await backfillPendingFromHistory();
+    // Ajustes de la reunion: participantes, agenda y textos (una sola fila, key='config')
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value JSONB NOT NULL DEFAULT '{}',
+            updated_at TIMESTAMPTZ DEFAULT NOW()
+        )
+    `);
     // Scorecard tables — weekly KPIs by department, columns = Mondays
     await pool.query(`
         CREATE TABLE IF NOT EXISTS scorecard_weeks (
@@ -488,6 +496,28 @@ app.post('/api/pending/convert-to-ids', async (req, res) => {
         await client.query('ROLLBACK');
         console.error(e); res.status(500).json({ error: 'DB error' });
     } finally { client.release(); }
+});
+
+// --- AJUSTES DE LA REUNION ---
+// Devuelve {} si todavia no se guardo nada: el cliente usa sus valores por defecto.
+app.get('/api/settings', async (req, res) => {
+    try {
+        const r = await pool.query(`SELECT value FROM settings WHERE key = 'config'`);
+        res.json(r.rows[0]?.value || {});
+    } catch (e) { console.error(e); res.status(500).json({ error: 'DB error' }); }
+});
+
+app.put('/api/settings', async (req, res) => {
+    try {
+        const cfg = (req.body && typeof req.body === 'object' && !Array.isArray(req.body)) ? req.body : null;
+        if (!cfg) return res.status(400).json({ error: 'Config invalida' });
+        await pool.query(
+            `INSERT INTO settings (key, value, updated_at) VALUES ('config', $1, NOW())
+             ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
+            [JSON.stringify(cfg)]
+        );
+        res.json({ ok: true });
+    } catch (e) { console.error(e); res.status(500).json({ error: 'DB error' }); }
 });
 
 // Save notes
